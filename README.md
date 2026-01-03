@@ -53,6 +53,27 @@ your-project/
 echo "refactor-reports/" >> .gitignore
 ```
 
+## Optional: Optimize for Your Tech Stack
+
+After installation, you can optimize the refactor scanner for your specific codebase. This improves detection accuracy by focusing on patterns and idioms specific to your frameworks.
+
+Run this prompt in Claude Code:
+
+```
+I just installed the refactor-scan command in .claude/. Please:
+
+1. Analyze my codebase to detect my tech stack (language, frameworks, design patterns in use)
+2. Read the command files in .claude/commands/refactor-scan.md and .claude/refactor/agents/
+3. Optimize each refactor agent by:
+   - Removing patterns for languages/frameworks I don't use
+   - Adding modernization suggestions specific to my framework versions
+   - Detecting my project's existing design patterns to suggest consistent improvements
+   - Adjusting complexity thresholds based on my codebase conventions
+4. Keep the agent structure, refactoring categories, and output format unchanged
+
+Show me what you'll change before applying.
+```
+
 ## Usage
 
 In Claude Code, run the refactor scan command:
