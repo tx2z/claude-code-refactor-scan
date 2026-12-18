@@ -1,0 +1,9 @@
+{
+  "name": "refactor-scan",
+  "version": "2.0.0",
+  "description": "Scans a codebase for refactoring opportunities (complexity, duplication, patterns, smells, modernization, architecture debt) with specialized agents and writes a scored report.",
+  "author": { "name": "Jesús Pérez Paz" },
+  "license": "MIT",
+  "homepage": "https://github.com/tx2z/claude-code-refactor-scan",
+  "repository": "https://github.com/tx2z/claude-code-refactor-scan"
+}

@@ -1,10 +1,6 @@
----
-description: "[Internal] Code complexity agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Code Complexity Agent (REF01)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for code complexity issues that indicate refactoring opportunities:
 - **Cyclomatic Complexity** - Too many decision paths

@@ -18,65 +18,36 @@ A comprehensive refactoring opportunity scanner for [Claude Code](https://claude
 
 ## Installation
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
+### A. As a plugin
+
+```
+/plugin marketplace add tx2z/claude-code-refactor-scan
+/plugin install refactor-scan@claude-code-refactor-scan
+```
+
+The skill is invoked as `/refactor-scan:refactor-scan`. It is also in the tx2z/claude-code-commands marketplace as `refactor-scan@claude-code-commands`.
+
+### B. Manual copy
 
 ```bash
-# From your project root
-cp -r path/to/claude-code-refactor-scan/commands .claude/
-cp -r path/to/claude-code-refactor-scan/refactor .claude/
+git clone https://github.com/tx2z/claude-code-refactor-scan
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-refactor-scan/skills/refactor-scan /path/to/project/.claude/skills/
 ```
 
-Your project structure should look like:
-```
-your-project/
-├── .claude/
-│   ├── commands/
-│   │   └── refactor-scan.md
-│   └── refactor/
-│       ├── agents/
-│       │   ├── complexity.md
-│       │   ├── duplication.md
-│       │   ├── patterns.md
-│       │   ├── code-smells.md
-│       │   ├── modernization.md
-│       │   └── architecture-debt.md
-│       └── templates/
-│           └── refactor-report.md
-├── src/
-└── ...
-```
-
-3. (Optional) Add `refactor-reports/` to your `.gitignore`:
+The skill is then `/refactor-scan`. Optionally add `refactor-reports/` to your `.gitignore`:
 
 ```bash
 echo "refactor-reports/" >> .gitignore
 ```
 
-## Optional: Optimize for Your Tech Stack
-
-After installation, you can optimize the refactor scanner for your specific codebase. This improves detection accuracy by focusing on patterns and idioms specific to your frameworks.
-
-Run this prompt in Claude Code:
-
-```
-I just installed the refactor-scan command in .claude/. Please:
-
-1. Analyze my codebase to detect my tech stack (language, frameworks, design patterns in use)
-2. Read the command files in .claude/commands/refactor-scan.md and .claude/refactor/agents/
-3. Optimize each refactor agent by:
-   - Removing patterns for languages/frameworks I don't use
-   - Adding modernization suggestions specific to my framework versions
-   - Detecting my project's existing design patterns to suggest consistent improvements
-   - Adjusting complexity thresholds based on my codebase conventions
-4. Keep the agent structure, refactoring categories, and output format unchanged
-
-Show me what you'll change before applying.
-```
+Plugin and skill formats are in the [Claude Code docs](https://code.claude.com/docs).
 
 ## Usage
 
-In Claude Code, run the refactor scan command:
+Installed as a plugin, the command is `/refactor-scan:refactor-scan`; with the manual copy it is `/refactor-scan`. The examples below use the short form.
+
+In Claude Code, run the skill (`/refactor-scan:refactor-scan` as a plugin, `/refactor-scan` after a manual copy):
 
 ```
 /refactor-scan
@@ -207,11 +178,11 @@ The scanner auto-detects and adapts to:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/refactor-scan/...` in your project (a plugin install is overwritten on update).
 
-1. **Tech stack detection** - Modify Step 1 in `refactor-scan.md`
-2. **Agent behavior** - Edit individual agents in `refactor/agents/`
-3. **Report format** - Modify `refactor/templates/refactor-report.md`
+1. **Tech stack detection** - Modify Step 1 in `SKILL.md`
+2. **Agent behavior** - Edit individual agents in `agents/`
+3. **Report format** - Modify `templates/refactor-report.md`
 4. **Thresholds** - Adjust complexity/length limits in agent files
 
 ## Contributing

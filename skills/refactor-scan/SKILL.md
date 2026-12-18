@@ -1,7 +1,9 @@
 ---
-description: Run comprehensive refactoring opportunity scan with specialized agents (project)
-allowed-tools: Bash(ls:*), Bash(cat:*), Bash(find:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
+name: refactor-scan
+description: Scan the codebase for refactoring opportunities with specialized agents and write a scored report
 argument-hint: "[scope: full|quick|complexity|duplication|patterns|modernize|debt|extract]"
+allowed-tools: Bash(ls *) Bash(cat *) Bash(find *) Read Glob Grep Edit Write Agent AskUserQuestion WebSearch
+disable-model-invocation: true
 ---
 
 # Refactoring Opportunity Scanner
@@ -96,38 +98,38 @@ Use `AskUserQuestion` to confirm or get corrections.
 
 ## Step 2: Run Refactoring Agents
 
-Based on scope, spawn Task agents for each refactoring domain.
+Based on scope, spawn an Agent for each refactoring domain. Tell each spawned agent to read its prompt file at the path given in its entry below and follow it.
 
 ### Full Scan Agents (run sequentially)
 
 #### Agent 1: Code Complexity (REF01)
 - Focus: Cyclomatic complexity, cognitive complexity, nesting, length
-- Read: `.claude/refactor/agents/complexity.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/complexity.md`
 - Prompt: Include detected tech stack, check all complexity metrics
 
 #### Agent 2: Duplication Detection (REF02)
 - Focus: Clone blocks, similar patterns, DRY violations
-- Read: `.claude/refactor/agents/duplication.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/duplication.md`
 - Prompt: Find duplicate code and suggest consolidation
 
 #### Agent 3: Design Patterns (REF03)
 - Focus: Pattern opportunities, anti-patterns
-- Read: `.claude/refactor/agents/patterns.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/patterns.md`
 - Prompt: Identify where patterns would improve design
 
 #### Agent 4: Code Smells (REF04)
 - Focus: Martin Fowler's code smells catalog
-- Read: `.claude/refactor/agents/code-smells.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/code-smells.md`
 - Prompt: Detect all classic code smells
 
 #### Agent 5: Modernization (REF05)
 - Focus: Legacy patterns, deprecated APIs, outdated syntax
-- Read: `.claude/refactor/agents/modernization.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/modernization.md`
 - Prompt: Find modernization opportunities specific to detected stack
 
 #### Agent 6: Architecture Debt (REF06)
 - Focus: Dependencies, coupling, layer violations
-- Read: `.claude/refactor/agents/architecture-debt.md`
+- Prompt file: `${CLAUDE_SKILL_DIR}/agents/architecture-debt.md`
 - Prompt: Analyze architectural issues and debt
 
 ### Quick Scan Agents
@@ -215,7 +217,7 @@ Minimum score: 0
 
 Create report at: `refactor-reports/YYYY-MM-DD-HHmm-scan.md`
 
-Use the template from `.claude/refactor/templates/refactor-report.md`
+Use the template from `${CLAUDE_SKILL_DIR}/templates/refactor-report.md`
 
 Report structure:
 1. **Executive Summary** - Score, grade, priority counts
@@ -300,7 +302,7 @@ If user confirms, for each Quick Win:
 
 ## Customization Points
 
-To adapt for other projects, modify:
+To adapt it, install it with the manual copy (a plugin install is overwritten on update) and modify:
 
 1. **Tech stack detection** (Step 1) - Add patterns for your frameworks
 2. **Complexity thresholds** - Adjust in complexity.md agent

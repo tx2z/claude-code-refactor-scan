@@ -1,10 +1,6 @@
----
-description: "[Internal] Duplication detection agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Duplication Detection Agent (REF02)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for code duplication issues that violate the DRY (Don't Repeat Yourself) principle:
 - **Clone Blocks** - Copy-pasted code blocks (>10 lines similar)
