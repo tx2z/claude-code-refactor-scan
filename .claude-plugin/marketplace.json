@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-refactor-scan",
+  "description": "Scans a codebase for refactoring opportunities with specialized agents and writes a scored report.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "refactor-scan",
+      "source": "./",
+      "description": "Scans a codebase for refactoring opportunities with specialized agents and writes a scored report."
+    }
+  ]
+}

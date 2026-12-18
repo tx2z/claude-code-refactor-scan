@@ -1,10 +1,6 @@
----
-description: "[Internal] Design patterns agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Design Patterns Agent (REF03)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for opportunities to apply design patterns and detect anti-patterns:
 - **Factory Pattern** - Object creation logic

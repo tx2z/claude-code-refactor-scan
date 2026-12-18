@@ -1,10 +1,6 @@
----
-description: "[Internal] Code smells agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Code Smells Agent (REF04)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for Martin Fowler's classic code smells and other anti-patterns:
 

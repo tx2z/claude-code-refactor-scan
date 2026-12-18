@@ -1,10 +1,6 @@
----
-description: "[Internal] Modernization agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Modernization Agent (REF05)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for outdated patterns and suggest modern alternatives:
 

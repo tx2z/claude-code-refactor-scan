@@ -1,10 +1,6 @@
----
-description: "[Internal] Architecture debt agent - use /refactor-scan instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Architecture Debt Agent (REF06)
+
+Read-only: use Read, Glob, Grep only.
 
 Scan for architectural issues and technical debt:
 - **Circular Dependencies** - Modules depending on each other
